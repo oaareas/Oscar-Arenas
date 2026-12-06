@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oscar Arenas | Servicios</title>
+  <meta name="description" content="Oscar Arenas: servicios profesionales. [Descripción breve pendiente]">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- NOTA: el texto entre [corchetes] y marcado con class="placeholder" es contenido provisional. -->
+  <header class="site-header">
+    <div class="container nav">
+      <a href="#inicio" class="logo">Oscar Arenas</a>
+      <nav aria-label="Principal">
+        <ul class="nav-links">
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#sobre-mi">Sobre mí</a></li>
+          <li><a href="#contacto" class="btn btn-small">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero">
+      <div class="container hero-inner">
+        <p class="eyebrow placeholder">[Profesión o especialidad]</p>
+        <h1>Soluciones a tu medida, con atención personal.</h1>
+        <p class="lead placeholder">[Una o dos frases que expliquen qué ofreces, a quién y en qué zona. Ej.: “Ayudo a pequeños negocios de [ciudad] a …”]</p>
+        <div class="hero-actions">
+          <a href="#contacto" class="btn">Pide un presupuesto</a>
+          <a href="#servicios" class="btn btn-ghost">Ver servicios</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicios" class="section">
+      <div class="container">
+        <h2>Servicios</h2>
+        <p class="section-intro">Lo que puedo hacer por ti.</p>
+        <div class="cards">
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">01</div>
+            <h3 class="placeholder">[Servicio 1]</h3>
+            <p class="placeholder">[Descripción breve del servicio: qué incluye y qué beneficio tiene para el cliente.]</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">02</div>
+            <h3 class="placeholder">[Servicio 2]</h3>
+            <p class="placeholder">[Descripción breve del servicio: qué incluye y qué beneficio tiene para el cliente.]</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">03</div>
+            <h3 class="placeholder">[Servicio 3]</h3>
+            <p class="placeholder">[Descripción breve del servicio: qué incluye y qué beneficio tiene para el cliente.]</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="sobre-mi" class="section section-alt">
+      <div class="container about">
+        <div class="about-photo placeholder" role="img" aria-label="Foto pendiente">[Foto]</div>
+        <div>
+          <h2>Sobre mí</h2>
+          <p class="placeholder">[Quién eres, cuántos años de experiencia tienes y por qué te dedicas a esto.]</p>
+          <p class="placeholder">[Qué te diferencia: forma de trabajar, certificaciones, clientes con los que has trabajado.]</p>
+          <ul class="checklist">
+            <li>Trato directo y cercano</li>
+            <li>Presupuestos claros, sin sorpresas</li>
+            <li class="placeholder">[Otro punto fuerte]</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto" class="section">
+      <div class="container contact">
+        <div>
+          <h2>Contacto</h2>
+          <p>Cuéntame qué necesitas y te respondo lo antes posible.</p>
+          <ul class="contact-list">
+            <li><span>Correo</span> <a class="placeholder" href="mailto:correo@ejemplo.com">[correo@ejemplo.com]</a></li>
+            <li><span>Teléfono / WhatsApp</span> <a class="placeholder" href="tel:+000000000">[+00 000 000 000]</a></li>
+            <li><span>Zona</span> <span class="placeholder">[Ciudad / región]</span></li>
+          </ul>
+        </div>
+        <!-- El formulario abre el programa de correo del visitante. Se puede cambiar por un servicio como Formspree más adelante. -->
+        <form class="contact-form" action="mailto:correo@ejemplo.com" method="post" enctype="text/plain">
+          <label>Nombre<input type="text" name="nombre" required></label>
+          <label>Correo<input type="email" name="correo" required></label>
+          <label>Mensaje<textarea name="mensaje" rows="5" required></textarea></label>
+          <button type="submit" class="btn">Enviar mensaje</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year">2026</span> Oscar Arenas. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
