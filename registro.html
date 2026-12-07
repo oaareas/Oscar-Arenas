@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro | Oscar Arenas</title>
+  <meta name="description" content="Regístrate para recibir información y atención personalizada de Oscar Arenas.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a href="index.html" class="logo">Oscar Arenas</a>
+      <nav aria-label="Principal">
+        <ul class="nav-links">
+          <li><a href="index.html#servicios">Servicios</a></li>
+          <li><a href="index.html#sobre-mi">Sobre mí</a></li>
+          <li><a href="registro.html" aria-current="page">Registro</a></li>
+          <li><a href="index.html#contacto" class="btn btn-small">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section register-section">
+      <div class="container register">
+        <div class="register-intro">
+          <h2>Registro de usuarios</h2>
+          <p>Déjanos tus datos y te contactaremos para darte información, presupuestos y novedades.</p>
+          <ul class="checklist">
+            <li>Solo toma un minuto</li>
+            <li>Tus datos no se comparten con terceros</li>
+            <li>Puedes darte de baja cuando quieras</li>
+          </ul>
+        </div>
+
+        <!--
+          CONFIGURACIÓN: los registros se envían a Formspree (https://formspree.io), que los
+          reenvía al correo de Oscar y los guarda en su panel. Hay que crear un formulario gratis
+          en Formspree y reemplazar TU_ID_FORMSPREE por el identificador que da (ej.: xyzabcde).
+        -->
+        <form id="registro-form" class="contact-form register-form" action="https://formspree.io/f/TU_ID_FORMSPREE" method="POST" novalidate>
+          <div class="form-row">
+            <label>Nombre *
+              <input type="text" name="nombre" autocomplete="given-name" required minlength="2" maxlength="60">
+              <span class="field-error" aria-live="polite"></span>
+            </label>
+            <label>Apellidos *
+              <input type="text" name="apellidos" autocomplete="family-name" required minlength="2" maxlength="80">
+              <span class="field-error" aria-live="polite"></span>
+            </label>
+          </div>
+          <label>Correo electrónico *
+            <input type="email" name="email" autocomplete="email" required maxlength="120">
+            <span class="field-error" aria-live="polite"></span>
+          </label>
+          <div class="form-row">
+            <label>Teléfono / WhatsApp *
+              <input type="tel" name="telefono" autocomplete="tel" required pattern="^\+?[0-9\s\-()]{7,20}$" placeholder="+57 300 000 0000">
+              <span class="field-error" aria-live="polite"></span>
+            </label>
+            <label>Ciudad
+              <input type="text" name="ciudad" autocomplete="address-level2" maxlength="60">
+              <span class="field-error" aria-live="polite"></span>
+            </label>
+          </div>
+          <label>Servicio de interés *
+            <select name="servicio" required>
+              <option value="">Selecciona una opción</option>
+              <option>Servicio 1</option>
+              <option>Servicio 2</option>
+              <option>Servicio 3</option>
+              <option>Otro / aún no lo sé</option>
+            </select>
+            <span class="field-error" aria-live="polite"></span>
+          </label>
+          <label>Comentarios
+            <textarea name="comentarios" rows="3" maxlength="500"></textarea>
+          </label>
+          <label class="checkbox">
+            <input type="checkbox" name="acepta_privacidad" value="si" required>
+            <span>Acepto el tratamiento de mis datos personales para ser contactado. *</span>
+          </label>
+          <span class="field-error checkbox-error" aria-live="polite"></span>
+          <!-- Campo trampa contra spam: las personas no lo ven -->
+          <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <input type="hidden" name="_subject" value="Nuevo registro de usuario">
+          <button type="submit" class="btn">Registrarme</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year">2026</span> Oscar Arenas. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script src="js/registro.js"></script>
+</body>
+</html>
