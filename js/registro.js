@@ -1,76 +1,100 @@
 (function () {
-  var form = document.getElementById('registro-form');
-  if (!form) return;
-  var status = form.querySelector('.form-status');
-  var button = form.querySelector('button[type="submit"]');
+  var forms = document.querySelectorAll('.registro-form');
+  if (!forms.length) return;
 
-  var mensajes = {
+  var config = window.SUPABASE_CONFIG || {};
+  var configured = config.url && config.anonKey && !config.url.includes('TU_PROJECT_REF') && !config.anonKey.includes('REEMPLAZA_');
+  var messages = {
     nombre: 'Escribe tu nombre (mínimo 2 letras).',
     apellidos: 'Escribe tus apellidos (mínimo 2 letras).',
-    email: 'Escribe un correo válido, por ejemplo nombre@correo.com.',
-    telefono: 'Escribe un teléfono válido (solo números, espacios, + o guiones).',
+    email: 'Escribe un correo válido.',
+    telefono: 'Escribe un teléfono válido.',
     servicio: 'Selecciona un servicio.',
     acepta_privacidad: 'Debes aceptar el tratamiento de datos para registrarte.'
   };
 
-  function errorBox(field) {
-    if (field.type === 'checkbox') return form.querySelector('.checkbox-error');
-    return field.parentElement.querySelector('.field-error');
+  function errorBox(form, field) {
+    return field.type === 'checkbox'
+      ? form.querySelector('.checkbox-error')
+      : field.parentElement.querySelector('.field-error');
   }
 
-  function validar(field) {
+  function validate(form, field) {
     if (!field.name || field.name.charAt(0) === '_' || field.type === 'hidden') return true;
-    if (field.type !== 'checkbox') field.value = field.value.replace(/^\s+/, '');
-    var ok = field.checkValidity();
-    var box = errorBox(field);
-    if (box) box.textContent = ok ? '' : (mensajes[field.name] || field.validationMessage);
-    field.setAttribute('aria-invalid', ok ? 'false' : 'true');
-    return ok;
+    if (field.type !== 'checkbox') field.value = field.value.trimStart();
+    var valid = field.checkValidity();
+    var box = errorBox(form, field);
+    if (box) box.textContent = valid ? '' : (messages[field.name] || field.validationMessage);
+    field.setAttribute('aria-invalid', valid ? 'false' : 'true');
+    return valid;
   }
 
-  Array.prototype.forEach.call(form.elements, function (field) {
-    field.addEventListener('blur', function () { if (field.value || field.type === 'checkbox') validar(field); });
-    field.addEventListener('input', function () { if (field.getAttribute('aria-invalid') === 'true') validar(field); });
-    field.addEventListener('change', function () { if (field.type === 'checkbox' || field.tagName === 'SELECT') validar(field); });
-  });
+  Array.prototype.forEach.call(forms, function (form) {
+    var status = form.querySelector('.form-status');
+    var button = form.querySelector('button[type="submit"]');
 
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var primeroInvalido = null;
     Array.prototype.forEach.call(form.elements, function (field) {
-      if (!validar(field) && !primeroInvalido) primeroInvalido = field;
+      field.addEventListener('blur', function () {
+        if (field.value || field.type === 'checkbox') validate(form, field);
+      });
+      field.addEventListener('input', function () {
+        if (field.getAttribute('aria-invalid') === 'true') validate(form, field);
+      });
+      field.addEventListener('change', function () {
+        if (field.type === 'checkbox' || field.tagName === 'SELECT') validate(form, field);
+      });
     });
-    if (primeroInvalido) {
-      primeroInvalido.focus();
-      status.className = 'form-status error';
-      status.textContent = 'Revisa los campos marcados.';
-      return;
-    }
 
-    if (form.action.indexOf('TU_ID_FORMSPREE') !== -1) {
-      status.className = 'form-status error';
-      status.textContent = 'El formulario aún no está conectado (falta configurar el ID de Formspree).';
-      return;
-    }
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      var firstInvalid = null;
+      Array.prototype.forEach.call(form.elements, function (field) {
+        if (!validate(form, field) && !firstInvalid) firstInvalid = field;
+      });
+      if (firstInvalid) {
+        firstInvalid.focus();
+        status.className = 'form-status error';
+        status.textContent = 'Revisa los campos marcados.';
+        return;
+      }
+      if (!configured) {
+        status.className = 'form-status error';
+        status.textContent = 'El registro aún no está conectado. Falta configurar js/supabase-config.js.';
+        return;
+      }
 
-    button.disabled = true;
-    status.className = 'form-status';
-    status.textContent = 'Enviando…';
+      var values = new FormData(form);
+      var payload = {};
+      values.forEach(function (value, key) { payload[key] = value; });
+      payload.acepta_privacidad = form.elements.acepta_privacidad.checked;
 
-    fetch(form.action, {
-      method: 'POST',
-      body: new FormData(form),
-      headers: { Accept: 'application/json' }
-    }).then(function (res) {
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      form.reset();
-      status.className = 'form-status ok';
-      status.textContent = '¡Registro completado! Te contactaremos pronto.';
-    }).catch(function () {
-      status.className = 'form-status error';
-      status.textContent = 'No se pudo enviar el registro. Inténtalo de nuevo en unos minutos.';
-    }).finally(function () {
-      button.disabled = false;
+      button.disabled = true;
+      status.className = 'form-status';
+      status.textContent = 'Enviando registro…';
+      fetch(config.url.replace(/\/$/, '') + '/functions/v1/registro', {
+        method: 'POST',
+        headers: { apikey: config.anonKey, 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      }).then(function (response) {
+        return response.json().catch(function () { return {}; }).then(function (result) {
+          if (!response.ok) throw new Error(result.error || 'No se pudo guardar el registro.');
+          return result;
+        });
+      }).then(function () {
+        form.reset();
+        Array.prototype.forEach.call(form.querySelectorAll('[aria-invalid]'), function (field) {
+          field.setAttribute('aria-invalid', 'false');
+        });
+        Array.prototype.forEach.call(form.querySelectorAll('.field-error'), function (box) { box.textContent = ''; });
+        status.className = 'form-status ok';
+        status.textContent = '¡Registro recibido! Gracias por tu interés.';
+      }).catch(function (error) {
+        status.className = 'form-status error';
+        status.textContent = error.message || 'No se pudo enviar el registro. Inténtalo de nuevo más tarde.';
+      }).finally(function () {
+        button.disabled = false;
+      });
     });
   });
 })();
+

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Panel de registros | Oscar Arenas</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="admin-page">
+  <header class="site-header">
+    <div class="container nav">
+      <a href="index.html" class="logo">Oscar Arenas</a>
+      <nav aria-label="Principal">
+        <ul class="nav-links">
+          <li><a href="index.html">Volver al sitio</a></li>
+          <li><button id="cerrar-sesion" class="btn btn-small btn-ghost" type="button" hidden>Cerrar sesión</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="admin-main container">
+    <section id="login-panel" class="admin-login card">
+      <span class="eyebrow">Acceso privado</span>
+      <h1>Panel de registros</h1>
+      <p class="section-intro">Inicia sesión con la cuenta administrativa de Supabase.</p>
+      <form id="login-form" class="contact-form">
+        <label>Correo electrónico
+          <input type="email" name="email" autocomplete="username" required>
+        </label>
+        <label>Contraseña
+          <input type="password" name="password" autocomplete="current-password" required>
+        </label>
+        <button class="btn" type="submit">Iniciar sesión</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="dashboard-panel" hidden>
+      <div class="admin-heading">
+        <div>
+          <span class="eyebrow">Administración</span>
+          <h1>Registros de usuarios</h1>
+          <p class="section-intro">Consulta las solicitudes y agrega un registro con autorización de la persona.</p>
+        </div>
+        <button id="actualizar-registros" class="btn btn-ghost" type="button">Actualizar</button>
+      </div>
+
+      <div class="admin-stats">
+        <article class="stat-card"><span>Total de registros</span><strong id="total-registros">0</strong></article>
+        <article class="stat-card"><span>Últimos 7 días</span><strong id="registros-recientes">0</strong></article>
+      </div>
+
+      <div class="admin-columns">
+        <section class="card admin-list-card" aria-labelledby="lista-titulo">
+          <div class="list-heading">
+            <div><h2 id="lista-titulo">Personas registradas</h2><p id="estado-carga" class="muted"></p></div>
+            <label class="search-label">Buscar
+              <input id="buscar-registros" type="search" placeholder="Nombre o correo">
+            </label>
+          </div>
+          <div class="table-scroll">
+            <table class="records-table">
+              <thead><tr><th>Nombre</th><th>Contacto</th><th>Servicio</th><th>Fecha</th><th>Origen</th></tr></thead>
+              <tbody id="filas-registros"></tbody>
+            </table>
+          </div>
+          <p id="sin-registros" class="empty-state" hidden>Aún no hay registros para mostrar.</p>
+        </section>
+
+        <section class="card admin-add-card" aria-labelledby="agregar-titulo">
+          <h2 id="agregar-titulo">Agregar una persona</h2>
+          <p class="muted">Registra los datos solo si cuentas con autorización para usarlos.</p>
+          <form id="agregar-form" class="contact-form admin-form">
+            <label>Nombre<input type="text" name="nombre" required minlength="2" maxlength="60"></label>
+            <label>Apellidos<input type="text" name="apellidos" required minlength="2" maxlength="80"></label>
+            <label>Correo electrónico<input type="email" name="email" required maxlength="120"></label>
+            <label>Teléfono / WhatsApp<input type="tel" name="telefono" required pattern="^[+0-9\s()\-]{7,30}$" maxlength="30"></label>
+            <label>Ciudad<input type="text" name="ciudad" maxlength="60"></label>
+            <label>Servicio de interés
+              <select name="servicio" required>
+                <option value="">Selecciona una opción</option>
+                <option>Servicio 1</option><option>Servicio 2</option><option>Servicio 3</option><option>Otro / aún no lo sé</option>
+              </select>
+            </label>
+            <label>Comentarios<textarea name="comentarios" rows="3" maxlength="500"></textarea></label>
+            <label class="checkbox"><input type="checkbox" name="acepta_privacidad" required><span>Confirmo que tengo autorización para registrar y tratar estos datos.</span></label>
+            <button class="btn" type="submit">Guardar registro</button>
+            <p class="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/supabase-config.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
+

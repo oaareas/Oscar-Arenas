@@ -1,0 +1,7 @@
+// La clave anon/publishable está diseñada para usarse en el navegador.
+// Nunca incluyas SUPABASE_SERVICE_ROLE_KEY ni otra clave secreta en este archivo.
+window.SUPABASE_CONFIG = {
+  url: 'https://xuimubhbtrcqgvnmiwxm.supabase.co',
+  anonKey: 'REEMPLAZA_CON_TU_CLAVE_PUBLICA_ANON'
+};
+

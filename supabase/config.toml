@@ -1,0 +1,5 @@
+[functions.registro]
+verify_jwt = false
+
+# admin-users deja la validación JWT habilitada (valor predeterminado).
+

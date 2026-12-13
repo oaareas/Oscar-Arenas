@@ -30,17 +30,16 @@
           <p>Déjanos tus datos y te contactaremos para darte información, presupuestos y novedades.</p>
           <ul class="checklist">
             <li>Solo toma un minuto</li>
-            <li>Tus datos no se comparten con terceros</li>
+            <li>Tus datos se reciben y almacenan en Supabase para gestionar tu solicitud.</li>
             <li>Puedes darte de baja cuando quieras</li>
           </ul>
         </div>
 
         <!--
-          CONFIGURACIÓN: los registros se envían a Formspree (https://formspree.io), que los
-          reenvía al correo de Oscar y los guarda en su panel. Hay que crear un formulario gratis
-          en Formspree y reemplazar TU_ID_FORMSPREE por el identificador que da (ej.: xyzabcde).
+          CONFIGURACIÓN: los registros se envían a una función de Supabase y se guardan en la base de datos del proyecto.
+          Configura la URL y la clave pública en js/supabase-config.js antes de publicar.
         -->
-        <form id="registro-form" class="contact-form register-form" action="https://formspree.io/f/TU_ID_FORMSPREE" method="POST" novalidate>
+        <form id="registro-form" class="contact-form register-form registro-form" action="#" method="POST" novalidate>
           <div class="form-row">
             <label>Nombre *
               <input type="text" name="nombre" autocomplete="given-name" required minlength="2" maxlength="60">
@@ -96,9 +95,11 @@
   <footer class="site-footer">
     <div class="container">
       <p>© <span id="year">2026</span> Oscar Arenas. Todos los derechos reservados.</p>
+      <p><a href="admin.html">Acceso administrativo</a></p>
     </div>
   </footer>
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script src="js/supabase-config.js"></script>
   <script src="js/registro.js"></script>
 </body>
 </html>
