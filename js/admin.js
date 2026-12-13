@@ -3,6 +3,7 @@
   var loginPanel = document.getElementById('login-panel');
   var dashboardPanel = document.getElementById('dashboard-panel');
   var loginForm = document.getElementById('login-form');
+  var loginLinkButton = document.getElementById('enviar-enlace');
   var addForm = document.getElementById('agregar-form');
   var logoutButton = document.getElementById('cerrar-sesion');
   var rows = document.getElementById('filas-registros');
@@ -124,6 +125,37 @@
     }
   });
 
+  loginLinkButton.addEventListener('click', async function () {
+    if (!configured) {
+      setStatus(loginForm, 'El panel necesita la configuración pública de Supabase.', 'error');
+      return;
+    }
+    var email = loginForm.elements.email.value.trim();
+    if (!email) {
+      setStatus(loginForm, 'Escribe tu correo para enviarte un enlace de acceso.', 'error');
+      loginForm.elements.email.focus();
+      return;
+    }
+    loginLinkButton.disabled = true;
+    setStatus(loginForm, 'Enviando enlace seguro…');
+    try {
+      await request(config.url.replace(/\\/$/, '') + '/auth/v1/otp', {
+        method: 'POST',
+        headers: headers(false),
+        body: JSON.stringify({
+          email: email,
+          create_user: false,
+          options: { emailRedirectTo: window.location.origin + window.location.pathname }
+        })
+      });
+      setStatus(loginForm, 'Si el correo pertenece a una cuenta, recibirás un enlace para entrar.', 'ok');
+    } catch (error) {
+      setStatus(loginForm, error.message || 'No se pudo enviar el enlace.', 'error');
+    } finally {
+      loginLinkButton.disabled = false;
+    }
+  });
+
   addForm.addEventListener('submit', async function (event) {
     event.preventDefault();
     if (!sessionStorage.getItem(tokenKey)) {
@@ -161,6 +193,12 @@
     showDashboard(false);
   });
 
+  var authParams = new URLSearchParams(window.location.hash.slice(1));
+  var magicToken = authParams.get('access_token');
+  if (magicToken && ['magiclink', 'invite'].includes(authParams.get('type'))) {
+    sessionStorage.setItem(tokenKey, magicToken);
+    window.history.replaceState(null, '', window.location.pathname + window.location.search);
+  }
   if (!configured) setStatus(loginForm, 'El panel necesita la configuración pública de Supabase.', 'error');
   showDashboard(Boolean(sessionStorage.getItem(tokenKey)));
   if (sessionStorage.getItem(tokenKey) && configured) loadRecords();
