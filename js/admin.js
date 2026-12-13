@@ -78,7 +78,7 @@
       sessionStorage.removeItem(tokenKey);
       showDashboard(false);
     }
-    if (!response.ok) throw new Error(result.error_description || result.msg || result.message || result.error || 'No se pudo completar la solicitud.');
+    if (!response.ok) throw new Error(result.error_description || result.msg || result.message || result.error || result.error_code || result.code || ('Error HTTP ' + response.status));
     return result;
   }
 
