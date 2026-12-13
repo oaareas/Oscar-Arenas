@@ -78,7 +78,7 @@
       sessionStorage.removeItem(tokenKey);
       showDashboard(false);
     }
-    if (!response.ok) throw new Error(result.error || 'No se pudo completar la solicitud.');
+    if (!response.ok) throw new Error(result.error_description || result.msg || result.message || result.error || 'No se pudo completar la solicitud.');
     return result;
   }
 
@@ -139,13 +139,12 @@
     loginLinkButton.disabled = true;
     setStatus(loginForm, 'Enviando enlace seguro…');
     try {
-      await request(config.url.replace(/\/$/, '') + '/auth/v1/otp', {
+      await request(config.url.replace(/\/$/, '') + '/auth/v1/otp?redirect_to=' + encodeURIComponent(window.location.origin + window.location.pathname), {
         method: 'POST',
         headers: headers(false),
         body: JSON.stringify({
           email: email,
           create_user: false,
-          options: { emailRedirectTo: window.location.origin + window.location.pathname }
         })
       });
       setStatus(loginForm, 'Si el correo pertenece a una cuenta, recibirás un enlace para entrar.', 'ok');
