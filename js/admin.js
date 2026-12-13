@@ -139,7 +139,7 @@
     loginLinkButton.disabled = true;
     setStatus(loginForm, 'Enviando enlace seguro…');
     try {
-      await request(config.url.replace(/\\/$/, '') + '/auth/v1/otp', {
+      await request(config.url.replace(/\/$/, '') + '/auth/v1/otp', {
         method: 'POST',
         headers: headers(false),
         body: JSON.stringify({
